@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Battle Arena: Hero vs Monster</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="main-container">
+        <div class="header-status">
+            <h1 id="game-status">Menunggu...</h1>
+        </div>
+
+        <div class="arena">
+            
+            <div id="card-p1" class="card player-card">
+                <div class="avatar hero-avatar">🧙‍♂️</div>
+                <h2 id="name-p1">Hero</h2>
+                
+                <div class="stats-container">
+                    <div class="stat-box">
+                        <div class="label">HP <span id="hp-text-p1">100/100</span></div>
+                        <div class="progress-bg">
+                            <div id="bar-hp-p1" class="progress-fill hp-fill" style="width: 100%;"></div>
+                        </div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="label">Energy <span id="en-text-p1">10/10</span></div>
+                        <div class="progress-bg">
+                            <div id="bar-en-p1" class="progress-fill en-fill" style="width: 100%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="vs-badge">VS</div>
+
+            <div id="card-p2" class="card enemy-card">
+                <div class="avatar monster-avatar">👹</div>
+                <h2 id="name-p2">Monster</h2>
+                
+                <div class="stats-container">
+                    <div class="stat-box">
+                        <div class="label">HP <span id="hp-text-p2">120/120</span></div>
+                        <div class="progress-bg">
+                            <div id="bar-hp-p2" class="progress-fill hp-fill" style="width: 100%;"></div>
+                        </div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="label">Energy <span id="en-text-p2">10/10</span></div>
+                        <div class="progress-bg">
+                            <div id="bar-en-p2" class="progress-fill en-fill" style="width: 100%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="controls-area" id="controls-p1">
+            <button class="btn-action btn-attack" onclick="aksiPemain('serang')">
+                <span class="icon">⚔️</span> Serang
+            </button>
+            <button class="btn-action btn-skill" onclick="aksiPemain('skill')">
+                <span class="icon">🔥</span> Skill (5 En)
+            </button>
+            <button class="btn-action btn-heal" onclick="aksiPemain('makan')">
+                <span class="icon">🍔</span> Makan
+            </button>
+        </div>
+
+        <div class="log-container">
+            <h3>Battle Log</h3>
+            <div id="battle-log" class="log-box">
+                </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

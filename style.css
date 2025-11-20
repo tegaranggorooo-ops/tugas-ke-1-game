@@ -1,0 +1,78 @@
+/* Reset & Base */
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+body { background-color: #1a1a2e; color: white; display: flex; justify-content: center; min-height: 100vh; padding: 20px; }
+
+.main-container { width: 100%; max-width: 800px; display: flex; flex-direction: column; gap: 20px; }
+
+/* Header */
+.header-status { text-align: center; background: #16213e; padding: 15px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.3); border: 1px solid #0f3460; }
+.header-status h1 { font-size: 1.5rem; color: #e94560; }
+
+/* Arena Layout */
+.arena { display: flex; justify-content: space-between; align-items: center; gap: 10px; position: relative; margin: 20px 0; }
+.vs-badge { font-weight: bold; font-size: 2rem; color: #533483; text-shadow: 0 0 10px rgba(233, 69, 96, 0.5); }
+
+/* Cards */
+.card {
+    background: #16213e; border-radius: 16px; padding: 20px; width: 45%;
+    text-align: center; border: 2px solid transparent; transition: all 0.3s ease;
+    position: relative; overflow: hidden;
+}
+
+/* Active Turn Effect */
+.card.active { border-color: #e94560; box-shadow: 0 0 15px rgba(233, 69, 96, 0.4); transform: scale(1.02); }
+.card.active::after { content: "GILIRAN"; position: absolute; top: 5px; right: 5px; background: #e94560; font-size: 0.6rem; padding: 2px 6px; border-radius: 4px; }
+
+/* Win/Lose States */
+.card.winner { border-color: #4caf50; opacity: 1; box-shadow: 0 0 20px #4caf50; }
+.card.loser { filter: grayscale(100%); opacity: 0.6; border-color: #555; }
+
+/* Avatar */
+.avatar { font-size: 4rem; margin-bottom: 10px; transition: transform 0.2s; }
+.shake { animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both; }
+
+/* Stats Bars */
+.stats-container { display: flex; flex-direction: column; gap: 10px; margin-top: 15px; }
+.stat-box { text-align: left; }
+.label { font-size: 0.85rem; margin-bottom: 4px; display: flex; justify-content: space-between; color: #ccc; }
+.progress-bg { background: #0f3460; height: 10px; border-radius: 10px; overflow: hidden; }
+.progress-fill { height: 100%; transition: width 0.4s ease-in-out; }
+.hp-fill { background: linear-gradient(90deg, #ff4b1f, #ff9068); } /* Red/Orange */
+.en-fill { background: linear-gradient(90deg, #2193b0, #6dd5ed); } /* Blue */
+
+/* Controls */
+.controls-area { display: flex; justify-content: center; gap: 15px; padding: 20px; background: #16213e; border-radius: 16px; }
+.btn-action {
+    padding: 12px 24px; border: none; border-radius: 8px; font-size: 1rem; font-weight: bold;
+    cursor: pointer; transition: transform 0.1s, opacity 0.2s; display: flex; align-items: center; gap: 8px; color: white;
+}
+.btn-action:active { transform: scale(0.95); }
+.btn-action:disabled { opacity: 0.5; cursor: not-allowed; filter: grayscale(80%); }
+
+.btn-attack { background: #e94560; box-shadow: 0 4px 0 #c0354c; }
+.btn-skill { background: #6a0572; box-shadow: 0 4px 0 #4a0350; }
+.btn-heal { background: #00b894; box-shadow: 0 4px 0 #008f72; }
+
+/* Log */
+.log-container { background: #16213e; padding: 15px; border-radius: 12px; flex-grow: 1; display: flex; flex-direction: column; max-height: 200px; }
+.log-container h3 { font-size: 1rem; margin-bottom: 10px; color: #888; border-bottom: 1px solid #333; padding-bottom: 5px; }
+.log-box { overflow-y: auto; display: flex; flex-direction: column; gap: 5px; font-family: 'Courier New', monospace; font-size: 0.9rem; }
+.log-entry { animation: fadeIn 0.3s; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 2px; }
+
+/* Animations */
+@keyframes shake {
+  10%, 90% { transform: translate3d(-2px, 0, 0); }
+  20%, 80% { transform: translate3d(4px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-6px, 0, 0); }
+  40%, 60% { transform: translate3d(6px, 0, 0); }
+}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    .arena { flex-direction: column; }
+    .card { width: 100%; }
+    .vs-badge { transform: rotate(90deg); margin: 10px 0; font-size: 1.5rem; }
+    .controls-area { flex-wrap: wrap; }
+    .btn-action { flex: 1 1 40%; justify-content: center; }
+}
